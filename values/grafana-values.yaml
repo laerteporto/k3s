@@ -1,0 +1,37 @@
+replicas: 1
+
+service:
+  type: ClusterIP
+
+adminUser: admin
+adminPassword: 
+
+persistence:
+  enabled: true
+  size: 5Gi
+
+grafana.ini:
+  server:
+    root_url: http://grafana.lab.local
+
+plugins:
+  - alexanderzobnin-zabbix-app
+
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+
+    datasources:
+
+      - name: Zabbix
+        uid: zabbix
+        type: alexanderzobnin-zabbix-datasource
+        access: proxy
+
+        url: http://zabbix-zabbix-web.monitoring.svc.cluster.local/api_jsonrpc.php
+
+        jsonData:
+          username: Admin
+
+        secureJsonData:
+          password: zabbix
