@@ -1,0 +1,36 @@
+replicaCount: 1
+
+superuser:
+  enabled: true
+  username: admin
+  email: admin@lab.local
+  password: "Admin@123456"
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  pathType: Prefix
+
+  className: traefik
+
+  annotations: {}
+
+  hosts:
+    - host: netbox.lab.local
+      paths:
+        -  /
+
+  tls: []
+
+persistence:
+  enabled: true
+  size: 10Gi
+
+postgresql:
+  enabled: true
+
+valkey:
+  enabled: true
