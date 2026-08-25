@@ -1,0 +1,38 @@
+Spec - K3S - KUBERNTES
+
+
+COMANDOS: kubectl config current-context
+          kubectl get nodes
+          kubectl get nodes -o wide
+          kubectl get pods
+          kubecl apply -f arquivo pod
+          kubecl delete pod o nome do pod
+          
+          alias k=kubectl - para minimizar o comand
+          
+##############################COMANDOS DE OPERAÇÃO KUBECLT#####################
+kubectl get nodes -o wide
+kubectl get namespaces
+kubectl get pods -A
+kubectl get ingress -A
+helm list -A
+## ADICIONAR REPOSITORIO ##
+helm repo add netbox https://netbox-community.github.io/netbox-chart/
+helm repo update
+helm search repo pacote
+helm search repo netbox --versions | head -20
+## CRIAR NAMESPACE ###
+kubectl create namespace netbox
+
+grep -nE "postgres|redis|service:|ingress:|host:" ~/k8s-lab/netbox/values-default.yaml | head -50
+
+#################################################################################################
+
+GERAR CHAVES SSH KEYS
+
+Privada no servidor control do ansible ; publica para os demais servidores
+
+ssh-keygen -t rsa -b 2048
+CRIANDO VAMOS NA PASTA 
+ls ~/.ssh/ id_rsa (privada) id_rsa.pub (publica)
+ssh-copy-id -i id_rsa user@192.168.4.105
